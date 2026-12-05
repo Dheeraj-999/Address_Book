@@ -1,12 +1,12 @@
 /*
  * Project Name: Address Book Application
- * Use Case: Section 2 - UC1
+ * Use Case: Section 2 - UC3
  * Description:
  * Tests both directions of AddressBookMapper: DTO to Model and
- * Model to DTO.
+ * Model to DTO, including id handling.
  *
  * Name: Dheeraj Buchha
- * Date: 05/12/2026
+ * Date: 13/11/2026
  */
 
 package com.addressbook.mapper;
@@ -20,6 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AddressBookMapperTest {
 
+    /*
+     * toModel() must copy the contact details and apply the id supplied
+     * by the service layer.
+     */
     @Test
     void testToModel() {
 
@@ -37,6 +41,10 @@ class AddressBookMapperTest {
         assertEquals("9876543210", model.getPhoneNumber());
     }
 
+    /*
+     * toDTO() must copy the contact details and include the model id in
+     * the API response.
+     */
     @Test
     void testToDTO() {
 
@@ -49,11 +57,15 @@ class AddressBookMapperTest {
 
         AddressBookDTO dto = AddressBookMapper.toDTO(model);
 
+        assertEquals(9, dto.getId());
         assertEquals("Rahul", dto.getFirstName());
         assertEquals("Sharma", dto.getLastName());
         assertEquals("9876500000", dto.getPhoneNumber());
     }
 
+    /*
+     * Converting a DTO to a model and back must not lose any field.
+     */
     @Test
     void testRoundTripPreservesData() {
 
@@ -67,6 +79,7 @@ class AddressBookMapperTest {
                 AddressBookMapper.toModel(original, 3)
         );
 
+        assertEquals(3, mapped.getId());
         assertEquals(original.getFirstName(), mapped.getFirstName());
         assertEquals(original.getLastName(), mapped.getLastName());
         assertEquals(original.getPhoneNumber(), mapped.getPhoneNumber());
